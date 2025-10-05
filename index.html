@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freedom Concept Site</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for background and font */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Using a combined image for the "big flag of America mix with France gift" concept */
+            background-image: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://placehold.co/1920x1080/003C69/FFFFFF/png?text=Symbol+of+Liberty+%26+Union');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            color: white;
+        }
+        .flag-button {
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .flag-button:hover {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-slow {
+            animation: pulse 4s infinite;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-center items-center p-4">
+
+    <!-- Header Section (Always Visible) -->
+    <header class="text-center mb-10 p-4 bg-black/50 rounded-xl max-w-4xl shadow-2xl">
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight">
+            In Background: <span class="text-red-400">Big Flag of America</span> Mix With State Which <span class="text-blue-400">France Gifted</span> You as a Freedom
+        </h1>
+    </header>
+
+    <!-- Main Content Area - Content changes here on flag click -->
+    <main id="main-content" class="bg-black/40 p-8 md:p-12 rounded-2xl shadow-2xl backdrop-blur-md flex flex-col md:flex-row gap-12 items-start justify-center max-w-5xl w-full transition-all duration-500">
+        
+        <!-- Text Section -->
+        <div class="w-full md:w-1/2 space-y-6 text-left">
+            <h2 class="text-4xl font-bold border-b-2 border-white/50 pb-3">About That</h2>
+            <p class="text-xl">Design write these:</p>
+            <p dir="rtl" class="text-2xl font-serif mt-4 font-bold text-yellow-300">
+                باشترين هه‌ل بؤ ژیانکردن له‌ ئه‌مريكا بە خؤڕایی
+            </p>
+        </div>
+
+        <!-- Flag Button Section -->
+        <div class="w-full md:w-1/2 flex flex-col gap-6">
+            
+            <!-- Flag Button 1: Kurdish Flag - NOW USING UPLOADED FILE -->
+            <div class="flag-button flex items-center p-3 rounded-xl bg-white/10" onclick="showHelloWorld('Kurdish', 'كوردى')">
+                <img src="Flag_of_Kurdistan.svg.png" alt="Kurdistan Flag" class="w-12 h-8 rounded-md border border-white/50 mr-4">
+                <div class="flex flex-col text-left">
+                    <span class="text-sm font-light text-gray-300">کوردى</span>
+                    <span class="text-xl font-semibold">Kurdistan Flag</span>
+                </div>
+            </div>
+
+            <!-- Flag Button 2: Iraq Flag -->
+            <div class="flag-button flex items-center p-3 rounded-xl bg-white/10" onclick="showHelloWorld('Iraqi', 'عربی')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Flag_of_Iraq.svg/1280px-Flag_of_Iraq.svg.png" alt="Iraq Flag" class="w-12 h-8 rounded-md border border-white/50 mr-4">
+                <div class="flex flex-col text-left">
+                    <span class="text-sm font-light text-gray-300">عربی</span>
+                    <span class="text-xl font-semibold">Iraq Flag</span>
+                </div>
+            </div>
+
+            <!-- Flag Button 3: America Flag -->
+            <div class="flag-button flex items-center p-3 rounded-xl bg-white/10" onclick="showHelloWorld('American', 'English')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/1280px-Flag_of_the_United_States.svg.png" alt="America Flag" class="w-12 h-8 rounded-md border border-white/50 mr-4">
+                <div class="flex flex-col text-left">
+                    <span class="text-sm font-light text-gray-300">English</span>
+                    <span class="text-xl font-semibold">America Flag</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        /**
+         * Replaces the content of the main section with a specific message 
+         * based on the flag clicked.
+         * @param {string} flagName - The name of the flag clicked (e.g., 'Kurdish').
+         * @param {string} language - The language associated with the flag.
+         */
+        function showHelloWorld(flagName, language) {
+            const mainContent = document.getElementById('main-content');
+            let newContentHTML = '';
+            
+            // Reusable 'Go Back' button component
+            let returnButton = `
+                <button onclick="window.location.reload();" class="mt-8 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-full transition duration-150 shadow-lg hover:shadow-xl transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                    ← Go Back
+                </button>
+            `;
+
+            // --- 1. Check for specific flag content (Hello America! + Dial Button) ---
+            if (flagName === 'American') {
+                newContentHTML = `
+                    <div class="p-10 text-center rounded-xl bg-white/10 shadow-2xl backdrop-blur-sm transition-all duration-300 transform scale-100">
+                        <h2 class="text-6xl md:text-8xl font-extrabold text-red-500 animate-pulse-slow">Hello America!</h2>
+                        <p class="mt-4 text-xl md:text-3xl font-semibold">
+                            You've accessed the page for the 
+                            <span class="text-blue-400">${flagName} Flag</span>.
+                        </p>
+                        <p class="text-lg mt-2 text-gray-300">
+                            Language Selected: ${language}
+                        </p>
+                        
+                        <!-- NEW DIAL BUTTON using the 'tel' protocol -->
+                        <a href="tel:888" class="inline-block mt-8 mr-4 px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-bold rounded-full transition duration-150 shadow-lg hover:shadow-xl transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50">
+                            Dial 888 Now
+                        </a>
+                        ${returnButton}
+                    </div>
+                `;
+            } else {
+                // --- 2. Generic content for other flags (Hello World) ---
+                newContentHTML = `
+                    <div class="p-10 text-center rounded-xl bg-white/10 shadow-2xl backdrop-blur-sm transition-all duration-300 transform scale-100">
+                        <h2 class="text-6xl md:text-8xl font-extrabold text-yellow-300 animate-pulse-slow">Hello World!</h2>
+                        <p class="mt-4 text-xl md:text-3xl font-semibold">
+                            You've accessed the page for the 
+                            <span class="text-green-400">${flagName} Flag</span>.
+                        </p>
+                        <p class="text-lg mt-2 text-gray-300">
+                            Language Selected: ${language}
+                        </p>
+                        ${returnButton}
+                    </div>
+                `;
+            }
+
+            // Apply the constructed HTML
+            mainContent.innerHTML = newContentHTML;
+
+            // Adjust layout classes for the centered message (this runs for all flags)
+            mainContent.classList.remove('md:flex-row', 'items-start');
+            mainContent.classList.add('flex-col', 'items-center', 'justify-center');
+            mainContent.classList.remove('p-8', 'md:p-12');
+            mainContent.classList.add('p-4', 'h-full', 'w-full');
+        }
+    </script>
+</body>
+</html>
